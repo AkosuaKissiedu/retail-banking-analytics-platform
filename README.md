@@ -11,7 +11,7 @@ An end-to-end retail banking analytics platform using PostgreSQL, Docker and dbt
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/AkosuaKissiedu/retail-banking-analytics-platform>
 cd retail-banking-analytics-platform
 ```
 
