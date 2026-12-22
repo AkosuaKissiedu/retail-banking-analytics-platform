@@ -1,0 +1,38 @@
+services: 
+  postgres:
+    image: postgres:18
+    container_name: analyticsdb
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-default_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo_password}
+      POSTGRES_DB: ${POSTGRES_DB:-retail_bank}
+
+    ports: 
+      - "127.0.0.1:5432:5432"
+
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:26.3
+    volumes:
+      - ./cloudbeaver/data-sources.json:/tmp/data-sources.json:ro
+    
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mkdir -p /opt/cloudbeaver/workspace/GlobalConfiguration/.dbeaver
+        cp /tmp/data-sources.json /opt/cloudbeaver/workspace/GlobalConfiguration/.dbeaver/data-sources.json
+        exec ./launch-product.sh
+
+    container_name: postgresui
+
+    environment:
+      CB_SERVER_NAME: ${CB_SERVER_NAME:-analyticsdbui}
+      CB_ADMIN_NAME: ${CB_ADMIN_NAME:-adminanalytics}
+      CB_ADMIN_PASSWORD: ${CB_ADMIN_PASSWORD:-demopassword}
+
+
+    ports:
+      - "127.0.0.1:8978:8978"
+
