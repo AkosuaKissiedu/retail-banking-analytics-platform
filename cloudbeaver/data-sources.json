@@ -1,0 +1,24 @@
+{
+    "folders": {},
+    "connections": {
+        "retail-banking-db": {
+            "provider": "postgresql",
+            "driver": "postgres-jdbc",
+            "name": "PostgreSQL - retailbanking",
+            "save-password": true,
+            "read-only": false,
+            "configuration": {
+                 "host": "postgres",
+                 "port": "5432",
+                 "database": "retail_bank",
+                 "auth-model": "native",
+                 "auth-properties": {
+                    "userName": "default_user",
+                    "userPassword": "demo_password"
+                }
+            }
+
+        }
+            
+    }
+}
