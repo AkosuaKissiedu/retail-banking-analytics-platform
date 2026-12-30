@@ -69,3 +69,13 @@ docker compose down -v
 ```
 
 **Warning:** This last command deletes stored database data.
+
+## Entity relationship diagram
+
+This diagram shows how the banking tables relate to each other and whether each relationship is one-to-one or one-to-many.
+
+![Retail bank ERD](<docs/data_model/Retail bank ERD.drawio.svg>)
+
+## Data Dictionary
+
+[View the data dictionary](docs/data_model/data_dictionary.md)
